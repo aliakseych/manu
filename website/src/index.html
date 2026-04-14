@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Manu — Chagatai Language Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Roboto Flex: variable font with weight (100–900) + width (75–125) axes -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,100..900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple: #8B7CF8;
+      --black: #111111;
+      --max-w: 740px;
+      --pad: 32px;
+    }
+
+    body {
+      font-family: 'Roboto Flex', sans-serif;
+      font-weight: 400;
+      font-stretch: 100%;
+      background: #fff;
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* ── PAGE WRAPPER (absolute bg spans full page height) ── */
+    .page-wrapper {
+      /* position: relative; */
+      height: 100%;
+    }
+
+    /* ── FULL-PAGE MANUSCRIPT BACKGROUND ── */
+    .page-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+    }
+
+    .page-bg img {
+      width: 100%;
+      max-width: 260px;
+      opacity: 0.30;
+      justify-self: center;
+      align-self: center;
+      transform: translate(10px, 10px);
+    }
+
+    /*
+      Five images spread to the four quadrants + center-right,
+      each anchored to a corner/edge so they don't cluster.
+      Small rotations give a natural scattered-paper feel.
+    */
+    .page-bg img:nth-child(1) {
+      grid-column: 4 / 6;
+      grid-row: 1 / 3;
+      transform: rotate(2deg);
+    }
+
+    .page-bg img:nth-child(2) {
+      grid-column: 2 / 4;
+      grid-row: 1 / 3;
+      transform: rotate(-3deg);
+    }
+
+    .page-bg img:nth-child(3) {
+      grid-column: 4 / 6;
+      grid-row: 3 / 5;
+      transform: rotate(1.5deg);
+    }
+
+    .page-bg img:nth-child(4) {
+      grid-column: 2 / 4;
+      grid-row: 4 / 6;
+      transform: rotate(-2deg);
+    }
+
+    .page-bg img:nth-child(5) {
+      grid-column: 3 / 5;
+      grid-row: 5 / 7;
+      transform: rotate(2.5deg);
+    }
+
+    .page-bg img:nth-child(1) { transform: rotate(2deg) translate(10px, -10px); }
+    .page-bg img:nth-child(2) { transform: rotate(-3deg) translate(-10px, -5px); }
+    .page-bg img:nth-child(3) { transform: rotate(1.5deg) translate(5px, 10px); }
+    .page-bg img:nth-child(4) { transform: rotate(-2deg) translate(-5px, 10px); }
+    .page-bg img:nth-child(5) { transform: rotate(2.5deg) translate(0px, 5px); }
+
+    /* ── ALL CONTENT ABOVE BACKGROUND ── */
+    nav, .page-content, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      background: rgba(255, 255, 255, 0.9); /* solid */
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--purple);
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 100px;
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-stretch: 100%;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .nav-right .label {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 12px;
+      font-weight: 100; /* Thin */
+      font-stretch: 100%;
+      color: var(--black);
+    }
+
+    .nav-right img {
+      height: 20px;
+      width: auto;
+      align-items: center;
+      display: block;
+    }
+
+    /* ── CENTERED CONTENT COLUMN ── */
+    .page-content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 56px;
+      padding-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: clamp(50px, 10.5vw, 100px);
+      font-weight: 500;
+      font-stretch: 125%; /* Expanded Medium */
+      color: var(--purple);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero a {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: clamp(50px, 10.5vw, 100px);
+      font-weight: 500;
+      font-stretch: 125%; /* Expanded Medium */
+      color: var(--purple);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 500;
+      font-stretch: 125%; /* Expanded Medium */
+      font-style: italic;
+      color: var(--purple);
+      line-height: 1.35;
+    }
+
+    /* ── BODY TEXT ── */
+    .content {
+      padding-top: 32px;
+      padding-bottom: 28px;
+    }
+
+    .content p {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      font-stretch: 100%;
+      line-height: 1.8;
+      color: #111;
+      margin-bottom: 20px;
+    }
+
+    .content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── CTA CARD ── */
+    .cta-wrap {
+      padding-bottom: 52px;
+    }
+
+    .cta-card {
+      background: var(--purple);
+      border-radius: 18px;
+      padding: 28px 28px 32px;
+      color: #fff;
+    }
+
+    .cta-card h2 {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: clamp(15px, 2.4vw, 20px);
+      font-weight: 600;
+      font-stretch: 125%; /* Expanded SemiBold */
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .cta-card h3 {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: clamp(15px, 2.4vw, 20px);
+      font-weight: 400;
+      font-stretch: 125%; /* Expanded SemiBold */
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .cta-card a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 24px;
+    }
+
+    .cta-col h3 {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      font-stretch: 100%;
+      margin-bottom: 7px;
+    }
+
+    .cta-col ul {
+      list-style: none;
+    }
+
+    .cta-col ul li {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-stretch: 100%;
+      line-height: 1.75;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .cta-col ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+    }
+
+    .cta-col ul li a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cta-col ul li a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--purple);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 12px;
+      font-weight: 100; /* Thin */
+      font-stretch: 100%;
+      color: #fff;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-right .label {
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 12px;
+      font-weight: 100; /* Thin */
+      font-stretch: 100%;
+      color: #fff;
+    }
+
+    .footer-right img {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      :root {
+        --pad: 18px;
+      }
+
+      .hero {
+        padding-top: 38px;
+        padding-bottom: 28px;
+      }
+
+      .cta-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      /* fewer images on small screens to reduce clutter */
+      .page-bg {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .page-bg img {
+        max-width: 140px;
+        opacity: 0.35;
+      }
+
+      .page-bg img:nth-child(1),
+      .page-bg img:nth-child(2),
+      .page-bg img:nth-child(3),
+      .page-bg img:nth-child(4),
+      .page-bg img:nth-child(5) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- FULL-PAGE MANUSCRIPT BACKGROUND -->
+  <div class="page-bg" aria-hidden="true">
+    <img src="static/manuscript_1.png" alt="">
+    <img src="static/manuscript_2.png" alt="">
+    <img src="static/manuscript_3.png" alt="">
+    <img src="static/manuscript_4.png" alt="">
+    <img src="static/manuscript_5.png" alt="">
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-pills">
+        <span class="pill">manu چغتای</span>
+        <span class="pill">manu chagatoy</span>
+      </div>
+      <div class="nav-right">
+        <img src="static/tilko_black.png" alt="Tilko">
+          <img src="static/school_21_logo.png" alt="School 21">
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="page-content">
+
+    <section class="hero">
+      <h1><a href="https://github.com/aliakseych/manu">project manu</a></h1>
+      <p class="hero-subtitle">translating historical documents from chagatoy language</p>
+    </section>
+
+    <section class="content">
+      <p>Countless historical documents — including manuscripts, books, and handwritten notes — written in the Old-Uzbek language (Chagatai) remain unread today. The primary barrier is a scarcity of experts proficient in the Arabic script and the unique linguistic nuances of Chagatai. Because of these obstacles, some vital chapters of our nation's history may remain hidden.</p>
+      <p>To bridge this gap, we launched Project Manu. Our mission is to gather and digitize these primary sources to develop advanced OCR (Optical Character Recognition) and NLP (Natural Language Processing) models. By building these tools, we aim to empower researchers and historians to unlock, study, and preserve Chagatai texts for future generations.</p>
+    </section>
+
+    <section class="cta-wrap">
+      <div class="cta-card">
+        <h2>Join us, to help save 600+ years of Uzbekistan history</h2>
+        <h3>Our GitHub repository: <a href="https://github.com/aliakseych/manu">Link</a></h3>
+        <div class="cta-grid">
+          <div class="cta-col">
+            <h3>Our Team:</h3>
+            <ul>
+              <li>Aleksey Brastilov — Project Lead, Public relations, DevOps & Backend (<a href="https://www.linkedin.com/in/alexsayfi/">Linkedin</a>)</li>
+              <li>Nikolin Maksim — ML &amp; NLP specialist (<a href="https://www.linkedin.com/in/mnikolin/">Linkedin</a>)</li>
+            </ul>
+          </div>
+          <div class="cta-col">
+            <h3>Contacts:</h3>
+            <ul>
+              <li><a href="mailto:s.aleksei@21ci.uz">e-mail: s.aleksei@21ci.uz</a></li>
+              <li><a href="https://t.me/megaplov">telegram: @megaplov</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-content -->
+
+  <!-- FOOTER -->
+  <footer>
+    <section class="cta-wrap">
+      <div class="footer-inner">
+        <p class="footer-copy">© 2025–2026 Project Manu</p>
+        <div class="footer-right">
+          <span class="label">supported by</span>
+          <img src="static/tilko_contrast.png" alt="Tilko">
+          <img src="static/school_21_logo.png" alt="School 21">
+        </div>
+      </div>
+    </section>
+  </footer>
+
+</div><!-- /page-wrapper -->
+
+</body>
+</html>
